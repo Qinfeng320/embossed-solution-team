@@ -81,6 +81,8 @@ python3 scripts/register_expert.py <expert-dir>
 **发版流程**（官方工具在专家管理器技能目录下运行，命令中的 `<技能目录>` 与 `<包目录>` 请替换为实际路径）：
 
 ```bash
+# ⓿ 补齐运行态声明文件（团队型包必需；平台会在切换/停用时清理，缺失即校验失败）
+python3 <包目录>/scripts/ensure_settings.py <包目录>
 # ① 校验（须 0 错误）
 python3 <技能目录>/validate_expert.py <包目录>
 # ② 注册到本地专家市场（更新 marketplace.json）
@@ -95,6 +97,8 @@ python3 <技能目录>/package_expert.py <包目录> <输出目录>
 2. 在同目录写一份构建说明，记录校验结果、包内核验要点、文件大小与 SHA-256 指纹（可用 `sha256sum <产物>` 获取）。
 
 产物与构建说明统一放在维护区 `_dist/`，便于按版本追溯。
+
+> **为什么第一步不能省**：团队型包要求根目录有 `settings.json`（内容为团长 ID），但它同时是平台运行态文件，专家停用或会话切换时会被自动清理。清理后分享或打包校验会报 "Team type must have settings.json"。`ensure_settings.py` 从清单文件读取团长 ID 幂等补齐，反复跑无副作用。
 
 > **关于早期的一键脚本**：旧版 README 曾提到 `_backups/package_release.py` 一键构建脚本。该脚本自 2026-10-29 起已不在维护区，源码亦无留存，其存在前提已消失。故本节改为上述官方工具流程，不再引用该脚本。
 
