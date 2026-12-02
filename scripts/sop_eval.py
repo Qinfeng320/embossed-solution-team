@@ -40,6 +40,7 @@ REDLINE_PATTERNS = {
 # 确定性闸脚本（验证"可达性"——即专家团确实具备该量化能力，呼应书 6.10 评估基础设施）
 GATE_SCRIPTS = {
     "budget_consistency": os.path.join(SCRIPT_DIR, "check_budget_consistency.py"),
+    "budget_recompute": os.path.join(SCRIPT_DIR, "recompute_budget.py"),
     "change_significance": os.path.join(SCRIPT_DIR, "check_change_significance.py"),
     "citation_fidelity": os.path.join(SCRIPT_DIR, "verify_citation_lines.py"),
 }
