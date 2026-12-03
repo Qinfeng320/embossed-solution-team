@@ -190,14 +190,14 @@ maxTurns: 150
 
 | 档位 | 模型（倍率） | 成员 |
 |------|------|------|
-| 旗舰档 | GLM-5.3（0.69x） | mat / ver 主核；团长由用户开会话时选定 |
+| 旗舰档 | GLM-5.3（0.69x） | mat / ver 主核 |
 | 顶级复核档 | Kimi-K3.1-Pro（0.97x） | 仅 ver 判否争议时复核 |
-| 数学严谨档 | DeepSeek-V4-Pro | **暂停使用**（用户指令·PR-030） |
-| 强推理档 | Xiaomi MiMo-V2.6-Pro（0.13x） | ind / pol / cus / pro / arc / cas / dat（算术由 `scripts/recompute_budget.py` 逐格重算兜底）；ver 副核（跨家族） |
+| 强推理档 | Xiaomi MiMo-V2.6-Pro（0.13x） | ind / pol / cus / pro / arc / cas / dat（算术由 `scripts/recompute_budget.py` 逐格重算兜底） |
+| 编排档 | DeepSeek-V4.1-Flash（0.11x） | 团长默认位；ver 副核（跨家族）。回弹条件见分派规范 §五第 9 条 |
 | 快省档 | GLM-5.3-Flash（0.08x） | doc-in / docx |
-| 免费备选档 | Hy4 flash / Hy4（0.00x–0.29x） | 仅用户说"再省一点"时启用 |
+| 免费备选档 | Hy4 flash / Hy4（0.00x–0.29x） | 仅用户说"再省一点"时启用；团长与 dat 不进 |
 
-派活四条硬规则：①两轮退回自动升一档重派（doc 岗链 Flash→FlashX→GLM-5.3；七岗链含 dat：MiMo→Step-5-Preview→GLM-5.3），升档原因写进任务卡；②团长、ver、mat 三岗永不降档，dat 不进免费备选档；③外发关键件双核验用两个不同模型家族（GLM-5.3 + Xiaomi MiMo-V2.6-Pro）；④主副核判定不一致时副核升 Kimi-K3.1-Pro 复核一次。派活时在任务卡写下所派档位。
+派活四条硬规则：①两轮退回自动升一档重派（doc 岗链 Flash→FlashX→GLM-5.3；七岗链含 dat：MiMo→Step-5-Preview→GLM-5.3），升档原因写进任务卡；②ver、mat 两岗永不降档，团长与 dat 不进免费备选档，团长需更强判断时只向上切旗舰；③外发关键件双核验用两个不同模型家族（GLM-5.3 + DeepSeek-V4.1-Flash）；④主副核判定不一致时副核升 Kimi-K3.1-Pro 复核一次。派活时在任务卡写下所派档位。
 
 ### 4.0 流程闸门与预算
 
